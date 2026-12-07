@@ -1,0 +1,628 @@
+:root {
+  --space-bg: #070d1f;
+  --space-card: #101936;
+  --space-card-2: #162247;
+  --space-border: rgba(148, 179, 255, 0.25);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent-gold: #fbbf24;
+  --accent-blue: #38bdf8;
+  --accent-green: #22c55e;
+  --accent-orange: #f97316;
+  --accent-rose: #fb7185;
+  --font-scale: 1;
+  --btn-min-h: 52px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  direction: rtl;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: var(--space-bg);
+  color: var(--text-main);
+  font-size: calc(18px * var(--font-scale));
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* خلفية فضائية واقعية هادئة */
+.space-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.12), transparent 40%),
+    radial-gradient(circle at 82% 75%, rgba(251, 191, 36, 0.08), transparent 45%),
+    radial-gradient(circle at 50% 50%, #0d1736 0%, #060b1a 100%);
+}
+
+.space-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, transparent),
+    radial-gradient(1px 1px at 90px 140px, #cbd5e1, transparent),
+    radial-gradient(2px 2px at 160px 80px, #fde68a, transparent),
+    radial-gradient(1.5px 1.5px at 240px 190px, #ffffff, transparent),
+    radial-gradient(1px 1px at 310px 50px, #93c5fd, transparent);
+  background-size: 360px 240px;
+  opacity: 0.55;
+}
+
+/* الشريط العلوي الثابت */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 13, 31, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--space-border);
+  padding: 12px 18px;
+}
+
+.top-bar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: calc(20px * var(--font-scale));
+  color: var(--accent-gold);
+}
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--space-card-2);
+  border: 1px solid var(--space-border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 700;
+}
+
+.stars-badge {
+  color: var(--accent-gold);
+  font-weight: 800;
+}
+
+/* الحاوية الرئيسية */
+.app-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 18px 60px;
+}
+
+.card {
+  background: var(--space-card);
+  border: 2px solid var(--space-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.card-subtle {
+  background: var(--space-card-2);
+  border: 1.5px solid var(--space-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+/* الأزرار */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--btn-min-h);
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  color: var(--text-main);
+  background: var(--space-card-2);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent-blue);
+}
+
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  color: #ffffff;
+}
+
+.btn-gold {
+  background: var(--accent-gold);
+  color: #0b1224;
+}
+
+.btn-success {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--space-border);
+  color: var(--text-main);
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: calc(15px * var(--font-scale));
+}
+
+/* حقول الإدخال */
+.field-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.text-input {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--space-border);
+  background: #091026;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: calc(18px * var(--font-scale));
+}
+
+/* شبكة اختيار الدعم */
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.support-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 2px solid var(--space-border);
+  background: #0b132b;
+  cursor: pointer;
+  text-align: right;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: calc(16px * var(--font-scale));
+}
+
+.support-option.active {
+  border-color: var(--accent-gold);
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.support-option-title {
+  font-weight: 800;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.support-option-desc {
+  font-size: calc(14px * var(--font-scale));
+  color: var(--text-muted);
+  display: block;
+}
+
+/* خريطة الكواكب ثنائية الأبعاد */
+.space-map-board {
+  position: relative;
+  min-height: 560px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--space-border);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.16) 0%, rgba(16, 25, 54, 0.92) 45%, #050a18 100%);
+  overflow: hidden;
+  padding: 20px;
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(148, 179, 255, 0.2);
+  pointer-events: none;
+}
+
+.map-stations-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.station-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(11, 19, 43, 0.92);
+  border: 2px solid var(--space-border);
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: inherit;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.station-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-blue);
+}
+
+.station-card.completed {
+  border-color: var(--accent-green);
+}
+
+.station-thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
+}
+
+.station-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.station-badge.done {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+}
+
+/* شريط الكواكب الثمانية السريع على الخريطة */
+.planets-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.planet-mini-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: rgba(16, 25, 54, 0.9);
+  border: 1.5px solid var(--space-border);
+  color: var(--text-main);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.planet-mini-card img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* انتقال المركبة الفضائية المؤقت بين الكواكب */
+.spacecraft-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 10, 24, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 24px;
+}
+
+.spacecraft-track {
+  position: relative;
+  width: min(560px, 90vw);
+  height: 90px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(148, 179, 255, 0.35);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.spacecraft-svg {
+  position: absolute;
+  right: 12px;
+  width: 72px;
+  height: 44px;
+  animation: flyAcross 1.35s ease-in-out forwards;
+}
+
+@keyframes flyAcross {
+  0% { right: 12px; transform: scale(0.95); }
+  50% { transform: scale(1.06); }
+  100% { right: calc(100% - 88px); transform: scale(1); }
+}
+
+/* صفحة الدرس */
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lesson-image-box {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #050914;
+  border: 2px solid var(--space-border);
+}
+
+.lesson-image-box img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #0b132b;
+  border: 1.5px solid var(--space-border);
+}
+
+.transcript-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.transcript-line {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-right: 4px solid var(--accent-blue);
+  font-size: calc(18px * var(--font-scale));
+}
+
+.transcript-line.active-line {
+  background: rgba(251, 191, 36, 0.14);
+  border-right-color: var(--accent-gold);
+}
+
+/* الأسئلة والتغذية الراجعة */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.quiz-option-btn {
+  width: 100%;
+  text-align: right;
+  justify-content: flex-start;
+  padding: 16px 20px;
+  min-height: 60px;
+  border-radius: 16px;
+  background: #0b132b;
+  border: 2px solid var(--space-border);
+  font-size: calc(18px * var(--font-scale));
+}
+
+.quiz-option-btn.correct {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: var(--accent-green);
+  color: #dcfce7;
+}
+
+.quiz-option-btn.wrong {
+  background: rgba(251, 113, 133, 0.2);
+  border-color: var(--accent-rose);
+  color: #ffe4e6;
+}
+
+.feedback-banner {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 2px solid;
+  position: relative;
+}
+
+.feedback-banner.ok {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: var(--accent-green);
+}
+
+.feedback-banner.bad {
+  background: rgba(251, 191, 133, 0.14);
+  border-color: var(--accent-rose);
+}
+
+/* نجوم طائرة لطيفة عند الإجابة الصحيحة */
+.sparkle-burst {
+  display: inline-flex;
+  gap: 8px;
+  font-size: 26px;
+  animation: popStar 0.55s ease-out;
+}
+
+@keyframes popStar {
+  0% { transform: scale(0.6); opacity: 0.3; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* شريط التقدم */
+.progress-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* لوحة المعلم والجدول */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+table.teacher-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+table.teacher-table th,
+table.teacher-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--space-border);
+  text-align: right;
+}
+
+table.teacher-table th {
+  background: #0b132b;
+  color: var(--accent-gold);
+}
+
+/* لوحة إعدادات إمكانية الوصول */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-panel {
+  width: min(440px, 100vw);
+  height: 100%;
+  overflow-y: auto;
+  background: #0c142c;
+  border-right: 2px solid var(--accent-gold);
+  padding: 24px;
+}
+
+/* نافذة تكبير الصورة */
+.zoom-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.zoom-modal img {
+  max-width: 94vw;
+  max-height: 75vh;
+  border-radius: 16px;
+  border: 2px solid var(--accent-gold);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media print {
+  .top-bar, .no-print { display: none !important; }
+  body { background: #ffffff; color: #000000; }
+}
+

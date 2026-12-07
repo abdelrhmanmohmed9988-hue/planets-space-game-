@@ -1,0 +1,67 @@
+/* أوضاع إمكانية الوصول القابلة للتعديل الفوري */
+
+/* 1. التباين العالي (الدعم البصري) */
+body.a11y-high-contrast {
+  --space-bg: #000000;
+  --space-card: #0a0a0a;
+  --space-card-2: #141414;
+  --space-border: #fde047;
+  --text-main: #ffffff;
+  --text-muted: #fef08a;
+}
+
+body.a11y-high-contrast .btn-outline,
+body.a11y-high-contrast .quiz-option-btn,
+body.a11y-high-contrast .station-card {
+  border-width: 3px;
+}
+
+/* 2. الوضع الهادئ (دعم طيف التوحد وتقليل المثيرات) */
+body.a11y-calm *,
+body.a11y-calm *::before,
+body.a11y-calm *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+body.a11y-calm .space-stars {
+  opacity: 0.18;
+}
+
+/* 3. أزرار كبيرة جدًا ومسافات أوسع (الدعم الحركي) */
+body.a11y-large-targets {
+  --btn-min-h: 64px;
+}
+
+body.a11y-large-targets .btn,
+body.a11y-large-targets .quiz-option-btn {
+  min-height: 66px;
+  padding: 16px 26px;
+}
+
+body.a11y-large-targets .quiz-options,
+body.a11y-large-targets .top-actions {
+  gap: 16px;
+}
+
+/* 4. إبراز خطوات القراءة (صعوبات التعلم ومتلازمة داون) */
+body.a11y-reading-focus .transcript-line {
+  background: rgba(15, 23, 42, 0.95);
+  border-right-width: 6px;
+  padding: 16px 20px;
+  line-height: 2;
+}
+
+/* 5. الإشارات البصرية الواضحة (الدعم السمعي) */
+.visual-cue-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1.5px solid var(--accent-blue);
+  font-weight: 700;
+}
+
